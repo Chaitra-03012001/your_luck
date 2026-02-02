@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fceef7; /* soft pastel background */
+  overflow-x: hidden;
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto; /* scrollable on mobile */
+}
+
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  color: #e60073;
+  margin-bottom: 20px;
+}
+
+p {
+  font-family: 'Pacifico', cursive;
+  font-size: 22px;
+  color: #cc0066;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Buttons */
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes { background: #ff4d88; color: white; }
+.no { background: #ccc; position: absolute; }
+
+/* Floating emojis */
+.float-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.floating {
+  position: absolute;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Top-right stamp emoji */
+.stamp {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  font-size: 40px;
+  z-index: 50;
+}
+
+/* Bottom-left kiss emoji */
+.kiss {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  font-size: 40px;
+  z-index: 50;
+}
+
+@media (max-width: 480px) {
+  .stamp { font-size: 32px; }
+  .kiss { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stamp">💌</div>
+<div class="kiss">💋</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="float-container" id="float1"></div> <!-- Floating hearts here -->
+  <h2>Hey there💖,</h2>
+  <h1>Will you choose me as a valentine for today? 💘</h1>
+  <button class="yes" onclick="goToPage(2)">Yes</button>
+  <button class="no" id="noBtn">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="float-container" id="float2"></div>
+  <h1>Dear Friend,<br> Happy Valentine's Day!💕🙈</h1>
+  <p>Valentine can be a friend too, <br>So get me a small chocolate🙈💖and wish me💗<br>
+  Because it's only me who remembered you today😂</p>
+  <p>Thank you😺💗</p>
+  <p>-Chai💖</p>
+</div>
+
+<script>
+// Page navigation
+function goToPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+// "No" button runs away
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('touchstart', moveNo);
+
+function moveNo() {
+  noBtn.style.left = Math.random() * (innerWidth - 100) + 'px';
+  noBtn.style.top = Math.random() * (innerHeight - 100) + 'px';
+}
+
+// Floating emojis function
+function startFloating(containerId, emojis) {
+  const c = document.getElementById(containerId);
+  setInterval(() => {
+    const e = document.createElement('div');
+    e.className = 'floating';
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.fontSize = Math.random() * 25 + 18 + 'px';
+    e.style.animationDuration = Math.random() * 5 + 5 + 's';
+    c.appendChild(e);
+    setTimeout(() => e.remove(), 10000);
+  }, 300);
+}
+
+// Start floating emojis
+startFloating('float1', ['❤️']); // Red hearts for Page 1
+startFloating('float2', ['❤️','💖','💕','💋','😘','😂']); // Page 2
+</script>
+
+</body>
+</html>
